@@ -254,6 +254,7 @@
         <label><input type="checkbox" data-loc="DOCA 1"> DOCA 1</label>
         <label><input type="checkbox" data-loc="DOCA 2"> DOCA 2</label>
         <label><input type="checkbox" data-loc="DOCA 3"> DOCA 3</label>
+        <label><input type="checkbox" data-loc="PATRUS"> PATRUS</label>
         <label><input type="checkbox" data-loc="__none"> Sem local</label>
         <button type="button" class="linkish" id="flocTodos">Todos os locais</button>
       </div>
@@ -672,7 +673,7 @@
     $("results").innerHTML = html;
   }
 
-  var LOCAIS = ["CD", "LOJA", "MTD RIO", "DOCA 1", "DOCA 2", "DOCA 3"];
+  var LOCAIS = ["CD", "LOJA", "MTD RIO", "DOCA 1", "DOCA 2", "DOCA 3", "PATRUS"];
   function localOptions(cur, emptyLabel) {
     var h = '<option value="">' + esc(emptyLabel) + '</option>';
     LOCAIS.forEach(function (l) { h += '<option value="' + l + '"' + (cur === l ? " selected" : "") + ">" + l + "</option>"; });
@@ -990,7 +991,7 @@
     if (sem) t += " + " + plural(sem, "item sem local", "itens sem local");
     return { texto: t, falta: sem > 0, misto: com.length > 1 };
   }
-  var DESTINOS = ["DOCA 1", "DOCA 2", "DOCA 3", "LOJA", "CD"];
+  var DESTINOS = ["DOCA 1", "DOCA 2", "DOCA 3", "PATRUS", "LOJA", "CD"];
   function opcoesDestino(primeira) {
     return '<option value="">' + esc(primeira) + "</option>" + DESTINOS.map(function (d) { return '<option value="' + d + '">' + d + "</option>"; }).join("");
   }
